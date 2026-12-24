@@ -45,6 +45,18 @@ main {
     margin: 0;
 }
 
+.message h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.message p {
+    color: #625d53;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
 .empty {
     text-align: center;
     padding: 100px 20px;
