@@ -3,7 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const { App } = require("@slack/bolt");
 const server = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3001;
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getDatabase } = require("firebase-admin/database");
 const serviceAccount = require("../serviceAccountKey.json");
