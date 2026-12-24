@@ -50,6 +50,13 @@ main {
     margin: 0 0 10px;
 }
 
+.message time{
+    display: block;
+    color: #898174;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
 .message p {
     color: #625d53;
     font-size: 16px;

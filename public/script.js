@@ -14,6 +14,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const messages = document.getElementById("messages");
 
 onValue(ref(db, "message"), (snapshot) => {
     messages.innerHTML = "";
@@ -38,10 +39,17 @@ onValue(ref(db, "message"), (snapshot) => {
         const name = document.createElement("h3");
         name.textContent = item.name;
 
+        const time = document.createElement("time");
+        time.dateTime = new Date(item.timestamp).toISOString();
+        time.textContent = new Date(item.timestamp).toLocaleString(undefined, {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+
         const message = document.createElement("p")
         message.textContent = item.message;
 
-        card.append(name, message);
+        card.append(name, time, message);
         messages.appendChild(card);
 
     });
