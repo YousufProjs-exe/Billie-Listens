@@ -4,6 +4,17 @@ const express = require("express");
 const { App } = require("@slack/bolt");
 const server = express();
 const PORT = 3000;
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getDatabase } = require("firebase-admin/database");
+const serviceAccount = require("../serviceAccountKey.json");
+const { Timestamp } = require("firebase-admin/firestore");
+
+initializeApp({
+    credential: cert(serviceAccount),
+    databaseURL: "https://billie-listens-default-rtdb.asia-southeast1.firebasedatabase.app"
+});
+
+const db = getDatabase();
 
 const slack = new App({
     token: process.env.SLACK_BOT_TOKEN,
@@ -27,6 +38,12 @@ slack.command("/listenme", async ({ command, ack, respond }) => {
         return;
     }
 
+    await db.ref("message").push({
+        name,
+        message,
+        timestamp: Date.now()
+    });
+
     await respond({
         response_type: "in_channel",
         text: `*${name}* says: \n${message}`
@@ -41,7 +58,7 @@ server.listen(PORT, () => {
 (async () => {
     try {
         await slack.start();
-        console.log("Billie is connected to Slack!");
+        console.log("Billie is listening !");
     } catch (error) {
         console.error("Slack startup failed:", error);
     }
